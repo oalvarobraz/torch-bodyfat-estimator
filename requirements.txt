@@ -6,3 +6,6 @@ scikit-learn
 tqdm
 matplotlib
 seaborn
+fastapi
+uvicorn
+pydantic
