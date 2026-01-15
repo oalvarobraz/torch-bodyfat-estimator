@@ -4,9 +4,16 @@ import numpy as np
 from src.model import BodyFatPredictor
 from sklearn.preprocessing import StandardScaler
 
+FEATURES_ORDER = ['BMXWT', 'BMXHT', 'BMXWAIST', 'BMXARMC', 'RIDAGEYR', 'RIAGENDR']
+
 def load_scaler():
-    df = pd.read_csv('data/processed/final_data.csv')
-    X = df.drop(columns=['DXDTOPF'])
+    try:
+        df = pd.read_csv('data/processed/reference_raw.csv')
+    except FileNotFoundError:
+        print("Aviso: Usando final_data.csv (pode ter escala dupla se não for raw)")
+        df = pd.read_csv('data/processed/final_data.csv')
+    
+    X = df[FEATURES_ORDER]
     
     scaler = StandardScaler()
     scaler.fit(X)
@@ -29,7 +36,7 @@ def predict_user_data(model, scaler, device):
         columns = ['BMXWT', 'BMXHT', 'BMXWAIST', 'BMXARMC', 'BMXLEG', 'RIDAGEYR', 'RIAGENDR']
         
         user_input_df = pd.DataFrame([[weight, height, waist, arm, age, gender]], 
-                                     columns=columns)
+                                     columns=FEATURES_ORDER)
         
         # 1. Escalar os dados
         user_input_scaled = scaler.transform(user_input_df)
@@ -76,7 +83,7 @@ def main():
     
     # 2. Carregar Modelo
     print("Carregando Cérebro da IA...")
-    model = BodyFatPredictor(input_dim=7).to(device)
+    model = BodyFatPredictor(input_dim=6).to(device)
     
     # Carrega os pesos salvos (map_location garante que funcione na CPU se não tiver GPU)
     model.load_state_dict(torch.load('models/bodyfat_best_model.pth', map_location=device))
