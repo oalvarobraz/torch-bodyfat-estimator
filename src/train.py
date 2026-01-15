@@ -16,6 +16,9 @@ def main():
     # 1. LOAD DATA
     df = pd.read_csv('data/processed/final_data.csv')
 
+    if 'BMXLEG' in df.columns:
+        df = df.drop(columns=['BMXLEG'])
+
     df_train, df_val = train_test_split(df, test_size=0.20, random_state=42)
     train_dataset = BodyFatDataset(df_train)
     val_dataset = BodyFatDataset(df_val)
@@ -24,7 +27,7 @@ def main():
     val_loader = DataLoader(val_dataset, batch_size=64, shuffle=False)
 
     # 3. DEFINE MODEL
-    model = BodyFatPredictor(input_dim=7).to(device=device)
+    model = BodyFatPredictor(input_dim=6).to(device=device)
 
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     criterion = nn.MSELoss()

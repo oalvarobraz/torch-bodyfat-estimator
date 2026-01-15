@@ -21,7 +21,6 @@ def predict_user_data(model, scaler, device):
         height = float(input("Altura (cm): "))
         waist = float(input("Circunferência da Cintura (cm): "))
         arm = float(input("Circunferência do Braço (cm): "))
-        leg = float(input("Comprimento da Perna (cm) [Do quadril ao joelho aprox.]: "))
         age = float(input("Idade (anos): "))
         
         print("Gênero: 0 para Masculino, 1 para Feminino")
@@ -29,7 +28,7 @@ def predict_user_data(model, scaler, device):
 
         columns = ['BMXWT', 'BMXHT', 'BMXWAIST', 'BMXARMC', 'BMXLEG', 'RIDAGEYR', 'RIAGENDR']
         
-        user_input_df = pd.DataFrame([[weight, height, waist, arm, leg, age, gender]], 
+        user_input_df = pd.DataFrame([[weight, height, waist, arm, age, gender]], 
                                      columns=columns)
         
         # 1. Escalar os dados
