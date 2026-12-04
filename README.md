@@ -207,7 +207,7 @@ Error: 0.7% (excellent!)
 **Clone the repository:**
 
 ```bash
-git clone https://github.com/seu-usuario/torch-bodyfat-estimator.git
+git clone https://github.com/oalvarobraz/torch-bodyfat-estimator.git
 cd torch-bodyfat-estimator
 ```
 
@@ -243,7 +243,7 @@ python -m src.train
 uvicorn src.api:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-The API will be available at: `http://<SEU_IP>:8000`
+The API will be available at: `http://<YOUR_IP>:8000`
 
 **Test the API:**
 
@@ -282,7 +282,7 @@ Write down your local IP (e.g., `192.168.1.15`)
 2. Update the variable with your IP:
 
 ```dart
-Uri.parse('http://SEU_IP_LOCAL:8000/predict'),
+Uri.parse('http://YOUR_LOCAL_IP:8000/predict'),
 ```
 
 **Run the app:**
